@@ -1,0 +1,138 @@
+Yeh raha **updated single copy-paste ready prompt** (aap seedha use kar sakte ho 👇):
+
+---
+
+Create a modern, smooth UI web application called **“JSON Book Translator Pro”** using HTML, CSS, and Vanilla JavaScript. The app must work fully offline in the browser without any backend.
+
+The uploaded JSON format will be exactly like this:
+
+{
+"new_title": "",
+"new_author": "",
+"genre": "",
+"themes": [],
+"foreword": "",
+"preface": "",
+"acknowledgements": "",
+"chapters": [
+{
+"chapter_number": 1,
+"title": "",
+"content": ""
+}
+]
+}
+
+Core Features:
+
+1. Add a JSON file upload input that accepts only .json files.
+2. Parse and read:
+
+   * new_title
+   * new_author
+   * genre
+   * themes
+   * foreword
+   * preface
+   * acknowledgements
+   * chapters array
+3. Display book title and author at the top of the UI.
+
+Content Processing Rules:
+
+4. The following fields must work exactly like chapter content:
+
+   * foreword
+   * preface
+   * acknowledgements
+   * each chapter’s content
+
+5. For each section (foreword, preface, acknowledgements, chapter):
+
+   * Automatically split text into chunks of maximum 4950 characters.
+   * IMPORTANT: While splitting, never break:
+
+     * A word in the middle
+     * A sentence in the middle
+   * Splitting logic should:
+
+     * Prefer sentence endings (. ? !)
+     * If no sentence boundary found near limit, split at nearest safe word boundary before 4950 characters.
+
+UI Layout per Section/Chunk:
+
+6. For every chunk display:
+
+   * A read-only textarea labeled:
+     “Original Text (Max 4950 chars)”
+   * A “Copy Original Text” button that copies the full visible original chunk text to clipboard.
+   * Below it, an empty editable textarea labeled:
+     “Translated Text”
+   * Character counter below translated textarea.
+
+Navigation System:
+
+7. Provide:
+
+   * Previous button
+   * Next button
+   * Section indicator like:
+     “Foreword | Chunk 1 of 2”
+     “Chapter 2 of 10 | Chunk 1 of 3”
+8. Navigation must move:
+
+   * Chunk by chunk
+   * Automatically move to next section when chunks finish.
+9. Sections order:
+
+   * Foreword
+   * Preface
+   * Acknowledgements
+   * Chapters (in sequence)
+
+Generate Translated JSON:
+
+10. Add button:
+    “Generate Translated JSON”
+11. On click:
+
+    * Combine all translated chunks per section.
+    * Maintain exact original JSON structure.
+    * Keep:
+
+      * new_title
+      * new_author
+      * genre
+      * themes
+        unchanged.
+    * Replace:
+
+      * foreword
+      * preface
+      * acknowledgements
+      * each chapter’s content
+        with fully combined translated text.
+12. Automatically download as:
+    “translated_book.json”
+
+Extra Functional Requirements:
+
+13. Auto-save translated chunks in localStorage.
+14. Restore saved progress if page reloads.
+15. Show warning if user tries to leave before generating JSON.
+16. Validate JSON structure before parsing.
+17. Smooth animations while switching chunks/sections.
+18. Responsive mobile-friendly UI.
+19. Light modern design:
+
+    * Soft shadows
+    * Rounded corners
+    * Clean typography
+    * Smooth transitions
+20. Use pure Vanilla JavaScript.
+21. Modular clean code with proper comments.
+22. Must work completely offline.
+
+The application should feel professional, fast, and smooth.
+
+---
